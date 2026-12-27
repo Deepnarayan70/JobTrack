@@ -277,35 +277,34 @@ const DashboardPage = () => {
             ) : (
               <>
                 {/* Desktop Table */}
-                <div className="hidden overflow-x-auto md:block">
+                <div className="hidden overflow-x-auto lg:block">
                   <table className="w-full text-left text-sm">
                     <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold uppercase tracking-wide text-slate-500">
                       <tr>
-                        <th className="px-6 py-3">Company</th>
-                        <th className="px-6 py-3">Position</th>
-                        <th className="px-6 py-3">Location</th>
-                        <th className="px-6 py-3">Type</th>
-                        <th className="px-6 py-3">Status</th>
-                        <th className="px-6 py-3">Applied</th>
-                        <th className="px-6 py-3 text-right">Actions</th>
+                        <th className="px-5 py-3">Company &amp; Role</th>
+                        <th className="px-5 py-3">Location</th>
+                        <th className="px-5 py-3">Type</th>
+                        <th className="px-5 py-3">Status</th>
+                        <th className="px-5 py-3">Applied</th>
+                        <th className="px-5 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {recentApplications.map((app) => (
                         <tr key={app._id} className="transition hover:bg-slate-50/80">
-                          <td className="px-6 py-3.5 font-semibold text-slate-900">
-                            {app.company}
+                          <td className="px-5 py-3.5">
+                            <p className="font-semibold text-slate-900">{app.company}</p>
+                            <p className="text-xs text-slate-500">{app.position}</p>
                           </td>
-                          <td className="px-6 py-3.5 text-slate-700">{app.position}</td>
-                          <td className="px-6 py-3.5 text-slate-600">{app.location}</td>
-                          <td className="px-6 py-3.5 text-slate-600">{app.jobType}</td>
-                          <td className="px-6 py-3.5">
+                          <td className="px-5 py-3.5 text-slate-600">{app.location}</td>
+                          <td className="px-5 py-3.5 text-slate-600">{app.jobType}</td>
+                          <td className="px-5 py-3.5">
                             <StatusBadge status={app.status} />
                           </td>
-                          <td className="px-6 py-3.5 whitespace-nowrap text-slate-500">
+                          <td className="px-5 py-3.5 whitespace-nowrap text-slate-500">
                             {formatDate(app.appliedDate)}
                           </td>
-                          <td className="px-6 py-3.5">
+                          <td className="px-5 py-3.5">
                             <div className="flex items-center justify-end gap-1">
                               <button
                                 type="button"
@@ -342,8 +341,8 @@ const DashboardPage = () => {
                   </table>
                 </div>
 
-                {/* Mobile List */}
-                <div className="divide-y divide-slate-100 md:hidden">
+                {/* Tablet & Mobile List */}
+                <div className="divide-y divide-slate-100 lg:hidden">
                   {recentApplications.map((app) => (
                     <div key={app._id} className="space-y-2 p-4">
                       <div className="flex items-start justify-between gap-2">

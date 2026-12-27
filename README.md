@@ -4,6 +4,20 @@ JobTrack is a full-stack **MERN** job application tracking platform built for or
 
 Users can register, sign in securely, add and manage applications, update interview progress, search and filter via backend queries, and view real-time dashboard statistics computed with MongoDB aggregation.
 
+### Problem Being Solved
+Students and job seekers often track dozens of applications across scattered spreadsheets, notes, and emails—making it hard to remember statuses, interview rounds, or links. JobTrack centralizes everything in one private, searchable, and responsive workspace.
+
+### Architecture Overview
+```text
+React + Vite + Tailwind CSS (client/)
+        │  Axios (withCredentials: true, X-CSRF-Token)
+        ▼
+Node.js + Express.js MVC API (server/)
+        │  Helmet → CORS → Rate Limit → JWT Auth → CSRF → Controllers
+        ▼
+MongoDB Atlas via Mongoose (jobtrack database: users, applications)
+```
+
 ---
 
 ## Features
@@ -351,6 +365,14 @@ npm run build
 - **Applications Table & Filters** — `docs/screenshots/applications.png` *(placeholder)*
 - **Add / Edit Application Modal** — `docs/screenshots/form-modal.png` *(placeholder)*
 - **Mobile Responsive View** — `docs/screenshots/mobile.png` *(placeholder)*
+
+---
+
+## Known Limitations
+
+- No pagination yet (suitable for typical personal application lists; easily extendable).
+- No email reminders or resume file attachments.
+- MongoDB Atlas requires an active cluster hostname and network IP allowlist entry in `server/.env`.
 
 ---
 
